@@ -1,0 +1,339 @@
+.container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #111111;
+  color: #ffffff;
+  position: relative;
+  font-family: inherit;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.container.lightMode,
+:global(.lightMode) .container {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+.mainContent {
+  flex: 1;
+  margin-left: 250px;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 8rem;
+  width: 100%;
+  max-width: 1400px;
+  height: 100%;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 4rem 0 8rem 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.leftColumn::-webkit-scrollbar {
+  display: none; /* Hide scrollbar for Chrome/Safari */
+}
+
+.mainTitle {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12rem;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  margin-bottom: 2rem;
+  color: #ffffff;
+}
+
+.lightMode .mainTitle,
+:global(.lightMode) .mainTitle {
+  color: #000000;
+}
+
+.philosophySection {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-bottom: 4rem;
+}
+
+.phiLabel {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.phiBig {
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #ffffff;
+  max-width: 450px;
+  margin: 1rem 0;
+}
+
+.lightMode .phiBig,
+:global(.lightMode) .phiBig {
+  color: #000000;
+}
+
+.phiSmall {
+  color: #888;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 450px;
+}
+
+.introContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 600px;
+}
+
+.skillsSection {
+  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-bottom: 6rem;
+}
+
+.skillCategory {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.categoryTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  letter-spacing: 1.5px;
+}
+
+.lightMode .categoryTitle {
+  color: #000000;
+}
+
+.skillList {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  row-gap: 0.8rem;
+  align-items: center;
+  color: #888;
+  font-size: 1.05rem;
+}
+
+.skillItem {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.dividerDot {
+  color: #444;
+  font-size: 0.8rem;
+}
+
+.aboutDescription {
+  color: #aaaaaa;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.lightMode .aboutDescription {
+  color: #444444;
+}
+
+.rightColumn {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem 0 3rem 0;
+  position: relative;
+  overflow: hidden; /* Strictly no scroll as requested */
+}
+
+.rightColumn::-webkit-scrollbar {
+  display: none;
+}
+
+.imageWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.aboutImage {
+  width: 100%;
+  max-width: 240px;
+  max-height: 200px;
+  object-fit: cover;
+  object-position: bottom; /* Prioritize shoes, cut sky */
+  border-radius: 4px;
+  transition: transform 0.3s ease;
+}
+
+.aboutImage:hover {
+  transform: scale(1.02);
+}
+
+.metadataSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.spacerLine {
+  width: 60px;
+  height: 1px;
+  background-color: #333;
+  margin: 1rem 0;
+}
+
+.lightMode .spacerLine {
+  background-color: #eee;
+}
+
+.metadataItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bottomSlogan {
+  margin-top: auto;
+  padding-bottom: 2rem;
+  font-size: 0.8rem;
+  color: #555;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.metaLabel {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.metaValue {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.lightMode .metaValue {
+  color: #000000;
+}
+
+.nameLarge {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin: 0;
+}
+
+.lightMode .nameLarge {
+  color: #000000;
+}
+
+.tags {
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  color: #888;
+  font-weight: 300;
+}
+
+.bigStats {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.stackList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #aaaaaa;
+  font-size: 1rem;
+}
+
+.lightMode .stackList {
+  color: #555555;
+}
+
+@media (max-width: 1200px) {
+  .aboutGrid {
+    gap: 4rem;
+  }
+  .mainTitle {
+    font-size: 8rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .aboutGrid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .rightColumn {
+    position: relative;
+    top: 0;
+    padding-top: 0;
+  }
+  .mainContent {
+    margin-left: 0;
+    padding: 2rem;
+  }
+}
+
+@media (max-height: 850px) {
+  .rightColumn {
+    gap: 1rem;
+    padding: 1rem 0 2rem 0;
+  }
+  .aboutImage {
+    max-width: 220px;
+  }
+  .bigStats {
+    font-size: 3.5rem;
+  }
+  .metadataSection {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-height: 700px) {
+  .aboutImage {
+    max-width: 150px;
+  }
+  .mainTitle {
+    font-size: 8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainTitle {
+    font-size: 5rem;
+  }
+}

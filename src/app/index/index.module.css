@@ -1,0 +1,250 @@
+.container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #111111;
+  color: #ffffff;
+  position: relative;
+  font-family: inherit;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.container.lightMode,
+:global(.lightMode) .container {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+.mainContent {
+  flex: 1;
+  margin-left: 250px;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.contentWrapper {
+  max-width: 1400px;
+  width: 100%;
+}
+
+.passionsGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8rem;
+  width: 100%;
+  height: 100%;
+}
+
+.leftContent {
+  display: flex;
+  flex-direction: column;
+  padding: 8rem 0 8rem 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.leftContent::-webkit-scrollbar {
+  display: none;
+}
+
+.mainTitle {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 7.5rem;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -1px;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.lightMode .mainTitle,
+:global(.lightMode) .mainTitle {
+  color: #000000;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: #333;
+  margin-bottom: 3.5rem;
+}
+
+.lightMode .divider,
+:global(.lightMode) .divider {
+  background-color: #eee;
+}
+
+.descriptionWrapper {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.passionsDescription {
+  color: #777777;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.lightMode .passionsDescription,
+:global(.lightMode) .passionsDescription {
+  color: #444444;
+}
+
+.rightContent {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 8rem;
+}
+
+.imagePlaceHolder {
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 1 / 1.4; /* Poster-like ratio */
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px dashed #333;
+}
+
+.lightMode .imagePlaceHolder {
+  background-color: rgba(0, 0, 0, 0.03);
+  border-color: #eee;
+}
+
+.favoritesSection {
+  margin-top: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 600px;
+}
+
+.smallLabel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #666;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.favTitle {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 2.2rem;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0.5rem 0 0 0;
+  letter-spacing: 1px;
+}
+
+.lightMode .favTitle {
+  color: #000000;
+}
+
+.favList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.favItem {
+  font-size: 1.5rem;
+  color: #ffffff;
+  font-weight: 400;
+}
+
+.lightMode .favItem {
+  color: #222222;
+}
+
+.favDescription {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+.twoColumnGroup {
+  display: flex;
+  gap: 8rem;
+  margin-top: 3rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.columnHeader {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #555;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.columnList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.columnItem {
+  font-size: 1.5rem;
+  color: #ffffff;
+  font-weight: 400;
+}
+
+.lightMode .columnItem {
+  color: #222222;
+}
+
+.subSectionLabel {
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  color: #555;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-top: 3rem;
+}
+
+@media (max-width: 1200px) {
+  .passionsGrid {
+    gap: 4rem;
+  }
+  .mainTitle {
+    font-size: 7rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .passionsGrid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .rightContent {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    margin-left: 0;
+    padding: 4rem 2rem;
+  }
+  .mainTitle {
+    font-size: 4rem;
+  }
+}
