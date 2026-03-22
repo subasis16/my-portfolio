@@ -37,7 +37,7 @@ export default function RootLayout({
                   <span className="footer-col-title">SITEMAP</span>
                   <ul className="footer-links">
                     <li><Link href="/#projects">Work</Link></li>
-                    <li><Link href="/index">Index</Link></li>
+                    <li><Link href="/passions">Index</Link></li>
                     <li><Link href="/about">About</Link></li>
                     <li><Link href="/contact">Contact</Link></li>
                   </ul>

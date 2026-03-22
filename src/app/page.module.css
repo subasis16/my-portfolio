@@ -342,10 +342,11 @@
 }
 
 .projectsSection {
-  margin-top: 5rem; /* Reduced from 12rem for better space optimization */
+  margin-top: 50px;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  scroll-margin-top: 100px; /* Offset for the sticky navbar */
 }
 
 .selectedWorkLabel {

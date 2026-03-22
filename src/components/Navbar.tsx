@@ -12,17 +12,22 @@ interface NavbarProps {
 const navItems = [
   { name: 'HOME', path: '/' },
   { name: 'WORK', path: '/#projects' },
-  { name: 'INDEX', path: '/index' },
+  { name: 'INDEX', path: '/passions' },
   { name: 'ABOUT', path: '/about' },
   { name: 'CONTACT', path: '/contact' }
 ];
 
-const Navbar: React.FC<NavbarProps> = ({ activeNav }) => {
+const Navbar: React.FC<NavbarProps> = ({ activeNav: activeNavProp }) => {
   const { theme, toggleTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState(activeNavProp);
   const isLightMode = theme === 'light';
 
   const toggleMenu = () => setIsOpen(!isOpen);
+
+  React.useEffect(() => {
+    setActiveNav(activeNavProp);
+  }, [activeNavProp]);
 
   return (
     <>
@@ -45,7 +50,11 @@ const Navbar: React.FC<NavbarProps> = ({ activeNav }) => {
           {/* Desktop Nav Links */}
           <ul className={styles.desktopLinks}>
             {navItems.map((item) => (
-              <li key={item.name} className={`${styles.navItem} ${activeNav === item.name ? styles.activeItem : ''}`}>
+              <li 
+                key={item.name} 
+                className={`${styles.navItem} ${activeNav === item.name ? styles.activeItem : ''}`}
+                onClick={() => setActiveNav(item.name)}
+              >
                 <Link href={item.path}>
                   {item.name}
                 </Link>
@@ -81,7 +90,10 @@ const Navbar: React.FC<NavbarProps> = ({ activeNav }) => {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.1 * idx }}
-                    onClick={() => setIsOpen(false)}
+                    onClick={() => {
+                      setIsOpen(false);
+                      setActiveNav(item.name);
+                    }}
                   >
                     <Link href={item.path} className={activeNav === item.name ? styles.activeMobileItem : ''}>
                       {item.name}
