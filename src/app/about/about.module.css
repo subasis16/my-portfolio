@@ -10,330 +10,229 @@
 
 .container.lightMode,
 :global(.lightMode) .container {
-  background-color: #ffffff;
+  background-color: #f5f5f7;
   color: #111111;
 }
 
 .mainContent {
   flex: 1;
-  margin-left: 250px;
-  height: 100vh;
-  overflow: hidden;
+  margin-left: 0;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
 }
 
-.aboutGrid {
+/* -------------------------------- */
+/* Section 1: Introduction          */
+/* -------------------------------- */
+.introSection {
+  min-height: 100vh;
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 8rem;
-  width: 100%;
-  max-width: 1400px;
-  height: 100%;
+  grid-template-columns: 1.5fr 1fr; /* Increased about area, decreased image area */
+  padding: 6rem 8vw; /* Expanded gap */
+  gap: 6rem;
+  align-items: center;
 }
 
-.leftColumn {
+.leftIntro {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  padding: 4rem 0 8rem 0;
-  overflow-y: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.leftColumn::-webkit-scrollbar {
-  display: none; /* Hide scrollbar for Chrome/Safari */
-}
-
-.mainTitle {
-  font-family: "Times New Roman", Times, serif;
-  font-size: 12rem;
-  font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: -2px;
-  margin-bottom: 2rem;
-  color: #ffffff;
-}
-
-.lightMode .mainTitle,
-:global(.lightMode) .mainTitle {
-  color: #000000;
-}
-
-.philosophySection {
-  margin-top: 3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding-bottom: 4rem;
-}
-
-.phiLabel {
-  font-size: 0.75rem;
-  letter-spacing: 2px;
-  color: #666;
-  text-transform: uppercase;
-}
-
-.phiBig {
-  font-size: 2.5rem;
-  font-weight: 500;
-  line-height: 1.1;
-  color: #ffffff;
-  max-width: 450px;
-  margin: 1rem 0;
-}
-
-.lightMode .phiBig,
-:global(.lightMode) .phiBig {
-  color: #000000;
-}
-
-.phiSmall {
-  color: #888;
-  font-size: 1rem;
-  line-height: 1.6;
-  max-width: 450px;
-}
-
-.introContent {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  gap: 3rem;
   max-width: 600px;
 }
 
-.skillsSection {
-  margin-top: 4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  padding-bottom: 6rem;
-}
-
-.skillCategory {
+.sectionHeader {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.categoryTitle {
-  font-size: 0.8rem;
-  font-weight: 700;
+.sectionTitle {
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: #ffffff;
-  letter-spacing: 1.5px;
+  color: #dddddd;
 }
 
-.lightMode .categoryTitle {
-  color: #000000;
+.titleLine {
+  width: 100%;
+  height: 1px;
+  background-color: #333333;
 }
 
-.skillList {
+.lightMode .sectionTitle {
+  color: #333333;
+}
+
+.lightMode .titleLine {
+  background-color: #cccccc;
+}
+
+.introText {
   display: flex;
-  flex-wrap: wrap;
-  column-gap: 1.5rem;
-  row-gap: 0.8rem;
-  align-items: center;
-  color: #888;
-  font-size: 1.05rem;
-}
-
-.skillItem {
-  display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 1.5rem;
 }
 
-.dividerDot {
-  color: #444;
-  font-size: 0.8rem;
-}
-
-.aboutDescription {
-  color: #aaaaaa;
-  font-size: 1.25rem;
-  line-height: 1.6;
+.introDesc {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #bbbbbb;
   font-weight: 300;
 }
 
-.lightMode .aboutDescription {
+.lightMode .introDesc {
   color: #444444;
 }
 
-.rightColumn {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 2rem 0 3rem 0;
-  position: relative;
-  overflow: hidden; /* Strictly no scroll as requested */
-}
-
-.rightColumn::-webkit-scrollbar {
-  display: none;
-}
-
-.imageWrapper {
+.rightIntro {
   width: 100%;
-  display: flex;
-  justify-content: flex-start;
+  height: 55vh; /* Reduced height to crop out the top sky area */
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
 }
 
 .aboutImage {
   width: 100%;
-  max-width: 240px;
-  max-height: 200px;
+  height: 100%;
   object-fit: cover;
-  object-position: bottom; /* Prioritize shoes, cut sky */
-  border-radius: 4px;
-  transition: transform 0.3s ease;
+  object-position: bottom;
+  transition: transform 0.5s ease;
 }
 
-.aboutImage:hover {
+.rightIntro:hover .aboutImage {
   transform: scale(1.02);
 }
 
-.metadataSection {
+/* -------------------------------- */
+/* Section 2: Quote Reveal          */
+/* -------------------------------- */
+.quoteSection {
+  min-height: 80vh;
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 8vw; /* Expanded gap */
 }
 
-.spacerLine {
-  width: 60px;
-  height: 1px;
-  background-color: #333;
-  margin: 1rem 0;
-}
-
-.lightMode .spacerLine {
-  background-color: #eee;
-}
-
-.metadataItem {
+.revealText {
+  font-size: 4rem;
+  line-height: 1.2;
+  font-weight: 500;
+  max-width: 80%;
+  text-align: center;
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.bottomSlogan {
-  margin-top: auto;
-  padding-bottom: 2rem;
-  font-size: 0.8rem;
-  color: #555;
-  font-weight: 300;
-  letter-spacing: 0.5px;
-}
-
-.metaLabel {
-  font-size: 0.7rem;
-  letter-spacing: 2px;
-  color: #666;
-  text-transform: uppercase;
-}
-
-.metaValue {
-  font-size: 1.5rem;
-  font-weight: 400;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem 1.2rem;
+  font-family: inherit;
   color: #ffffff;
 }
 
-.lightMode .metaValue {
-  color: #000000;
+.lightMode .revealText {
+  color: #111111;
 }
 
-.nameLarge {
-  font-family: "Times New Roman", Times, serif;
-  font-size: 2.5rem;
-  color: #ffffff;
-  margin: 0;
+.word {
+  position: relative;
 }
 
-.lightMode .nameLarge {
-  color: #000000;
+.shadow {
+  opacity: 0.2;
 }
 
-.tags {
-  font-size: 0.75rem;
-  letter-spacing: 1.5px;
-  color: #888;
-  font-weight: 300;
+.highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
-.bigStats {
-  font-family: "Times New Roman", Times, serif;
-  font-size: 5rem;
-  line-height: 1;
-}
-
-.stackList {
+/* -------------------------------- */
+/* Section 3: Clean Typography Skills */
+/* -------------------------------- */
+.skillsSectionClean {
+  padding: 6rem 8vw 12rem 8vw; /* Expanded gap */
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  color: #aaaaaa;
+  gap: 4rem;
+  position: relative;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 4rem 3rem;
+  margin-top: 2rem;
+}
+
+.skillBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.skillCategoryTitle {
   font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffffff;
+  border-bottom: 1px solid #333333;
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
 }
 
-.lightMode .stackList {
+.lightMode .skillCategoryTitle {
+  color: #111111;
+  border-bottom-color: #cccccc;
+}
+
+.skillItemsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.skillItemBadge {
+  font-size: 1.05rem;
+  color: #999999;
+  letter-spacing: 0.5px;
+  font-weight: 300;
+}
+
+.dividerDot {
+  color: #555;
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+.lightMode .dividerDot {
+  color: #ccc;
+}
+
+.lightMode .skillItemBadge {
   color: #555555;
 }
 
-@media (max-width: 1200px) {
-  .aboutGrid {
-    gap: 4rem;
-  }
-  .mainTitle {
-    font-size: 8rem;
-  }
-}
-
+/* Adjustments for smaller screens */
 @media (max-width: 1024px) {
-  .aboutGrid {
-    grid-template-columns: 1fr;
-    gap: 4rem;
-  }
-  .rightColumn {
-    position: relative;
-    top: 0;
-    padding-top: 0;
-  }
   .mainContent {
     margin-left: 0;
-    padding: 2rem;
   }
-}
-
-@media (max-height: 850px) {
-  .rightColumn {
-    gap: 1rem;
-    padding: 1rem 0 2rem 0;
+  .introSection {
+    grid-template-columns: 1fr;
+    padding: 4rem 2rem;
+    gap: 3rem;
   }
-  .aboutImage {
-    max-width: 220px;
+  .quoteSection {
+    padding: 4rem 2rem;
   }
-  .bigStats {
-    font-size: 3.5rem;
+  .skillsSectionClean {
+    padding: 2rem 2rem 8rem 2rem;
+    gap: 3rem;
   }
-  .metadataSection {
-    gap: 1.5rem;
-  }
-}
-
-@media (max-height: 700px) {
-  .aboutImage {
-    max-width: 150px;
-  }
-  .mainTitle {
-    font-size: 8rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .mainTitle {
-    font-size: 5rem;
+  .revealText {
+    font-size: 2.5rem;
   }
 }

@@ -1,15 +1,66 @@
 "use client";
 import styles from "./page.module.css";
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Link from 'next/link';
+import { useTheme } from './ThemeContext';
+import { motion, useScroll, useTransform } from 'framer-motion';
+
+const TextReveal = ({ text }: { text: string }) => {
+  const container = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: container,
+    offset: ["start 0.9", "start 0.4"]
+  });
+
+  const words = text.split(" ");
+  return (
+    <p ref={container} className={styles.revealText}>
+      {words.map((word, i) => {
+        const start = i / words.length;
+        const end = start + (1 / words.length);
+        const isItalic = (word === "precision" || word === "with" || word === "play") && i <= 3;
+        // In the text "Merging precision with play — ...", precision with play are words 1, 2, 3 (0-indexed)
+        // Let's be more robust:
+        const italicWords = ["precision", "with", "play"];
+        const italicRange = [1, 2, 3];
+        const shouldBeItalic = italicRange.includes(i);
+
+        return (
+          <Word key={i} progress={scrollYProgress} range={[start, end]} isItalic={shouldBeItalic}>
+            {word}
+          </Word>
+        );
+      })}
+    </p>
+  );
+}
+
+const Word = ({ children, progress, range, isItalic }: any) => {
+  const opacity = useTransform(progress, range, [0, 1]);
+  return (
+    <span className={styles.word}>
+      <span className={`${styles.shadow} ${isItalic ? styles.italic : ''}`}>{children}</span>
+      <motion.span 
+        style={{ opacity: opacity }} 
+        className={`${styles.highlight} ${isItalic ? styles.italic : ''}`}
+      >
+        {children}
+      </motion.span>
+    </span>
+  )
+}
 
 export default function Home() {
-  const [isLightMode, setIsLightMode] = useState(false);
+  const { theme, toggleTheme } = useTheme();
   const [activeNav, setActiveNav] = useState('HOME');
 
-  const toggleTheme = () => {
-    setIsLightMode(!isLightMode);
-  };
+  React.useEffect(() => {
+    if (window.location.hash === '#projects') {
+      setActiveNav('WORK');
+    }
+  }, []);
+
+  const isLightMode = theme === 'light';
 
   const navItems = ['HOME', 'WORK', 'INDEX', 'ABOUT', 'CONTACT'];
 
@@ -29,8 +80,13 @@ export default function Home() {
               <li 
                 key={item} 
                 className={`${styles.navItem} ${activeNav === item ? styles.activeItem : ''}`}
+                onClick={() => setActiveNav(item)}
               >
-                <Link href={item === 'HOME' ? '/' : `/${item.toLowerCase()}`}>
+                <Link href={
+                  item === 'HOME' ? '/' : 
+                  item === 'WORK' ? '/#projects' : 
+                  `/${item.toLowerCase()}`
+                }>
                   {item}
                 </Link>
                 {activeNav === item && <div className={styles.activeUnderline}></div>}
@@ -105,6 +161,10 @@ export default function Home() {
               developer tools and internet experiments.
             </p>
 
+            <div className={styles.mottoBanner}>
+              SIMPLICITY. SPEED. INTENT.
+            </div>
+
             <div className={styles.scrollSection}>
               <div className={styles.scrollLine}></div>
               <span className={styles.scrollText}>SCROLL</span>
@@ -120,7 +180,11 @@ export default function Home() {
           </div>
         </div>
 
-        <div className={styles.projectsSection}>
+        <section className={styles.quoteSection}>
+           <TextReveal text="Merging precision with play — disciplined structure electrified with bold creative vision." />
+        </section>
+
+        <div id="projects" className={styles.projectsSection}>
           <span className={styles.selectedWorkLabel}>SELECTED WORK</span>
           <h2 className={styles.projectsTitle}>Projects</h2>
           
@@ -132,12 +196,9 @@ export default function Home() {
               </div>
               <h3 className={styles.projectName}>CODE FETCH</h3>
               <p className={styles.projectDesc}>
-                Developer cheat sheet and documentation platform for instant syntax recall across 30+ technologies.
+                Developer cheat sheet and documentation platform for instant syntax recall across 30+ technologies. It also supports developers notepad inside.
               </p>
-              <p className={styles.projectSecondaryDesc}>
-                Provides searchable code references, one-click copy snippets, common bug fixes, AI-assisted workflow guides, and a personal notes dashboard &mdash; all in a keyboard-first, dark-mode interface built for high-velocity engineering teams.
-              </p>
-              <a href="#" className={styles.viewProjectLink}>
+              <a href="https://codefetch.vercel.app/" target="_blank" rel="noopener noreferrer" className={styles.viewProjectLink}>
                 VIEW FULL PROJECT &rarr;
               </a>
             </div>
@@ -146,10 +207,11 @@ export default function Home() {
               <img src="/codefetch-art.jpg" alt="Codefetch Art" className={styles.projectImage} />
             </div>
           </div>
-
-          <a href="#" className={styles.seeAllProjects}>
-            SEE ALL PROJECTS &rarr;
-          </a>
+          
+          <Link href="/work" className={styles.seeAllProjects}>
+            <span className={styles.seeAllText}>SEE ALL PROJECTS</span>
+            <span className={styles.arrowIcon}>&rarr;</span>
+          </Link>
         </div>
       </main>
     </div>

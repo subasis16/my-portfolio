@@ -4,18 +4,18 @@ import Link from 'next/link';
 import styles from './index.module.css';
 import pageStyles from '../page.module.css';
 
+import { useTheme } from '../ThemeContext';
+
 export default function IndexPage() {
-  const [isLightMode, setIsLightMode] = useState(false);
+  const { theme, toggleTheme } = useTheme();
   const activeNav = 'INDEX';
 
-  const toggleTheme = () => {
-    setIsLightMode(!isLightMode);
-  };
+  const isLightMode = theme === 'light';
 
   const navItems = ['HOME', 'WORK', 'INDEX', 'ABOUT', 'CONTACT'];
 
   return (
-    <div className={`${pageStyles.container} ${styles.container} ${isLightMode ? 'lightMode' : ''} ${isLightMode ? styles.lightMode : ''} ${isLightMode ? pageStyles.lightMode : ''}`}>
+    <div className={`${pageStyles.container} ${styles.container} ${isLightMode ? pageStyles.lightMode : ''} ${isLightMode ? styles.lightMode : ''}`}>
       {/* Top Right Toggle */}
       <div className={pageStyles.toggleWrapper} onClick={toggleTheme}>
         <div className={pageStyles.toggle}>
@@ -31,7 +31,11 @@ export default function IndexPage() {
                 key={item} 
                 className={`${pageStyles.navItem} ${activeNav === item ? pageStyles.activeItem : ''}`}
               >
-                <Link href={item === 'HOME' ? '/' : `/${item.toLowerCase()}`}>
+                <Link href={
+                  item === 'HOME' ? '/' : 
+                  item === 'WORK' ? '/#projects' : 
+                  `/${item.toLowerCase()}`
+                }>
                   {item}
                 </Link>
                 {activeNav === item && <div className={pageStyles.activeUnderline}></div>}
@@ -103,10 +107,10 @@ export default function IndexPage() {
                     
                     <div className={styles.descriptionWrapper}>
                         <p className={styles.passionsDescription}>
-                            Beyond building, I draw inspiration from anime, sports, esports, philosophy, and different mindsets. 
+                            Beyond building digital products, I draw inspiration from sports, music, and storytelling through anime. 
                         </p>
                         <p className={styles.passionsDescription}>
-                            These influences shape how I approach creativity, discipline, and the way I think about building on the internet.
+                            These influences shape how I think about discipline, creativity, and the internet.
                         </p>
                     </div>
 
@@ -119,9 +123,8 @@ export default function IndexPage() {
                         
                         <div className={styles.favList}>
                             <span className={styles.favItem}>Volleyball</span>
-                            <span className={styles.favItem}>Football</span>
                             <span className={styles.favItem}>Cricket</span>
-                            <span className={styles.favItem}>Esports</span>
+                            <span className={styles.favItem}>Football</span>
                         </div>
 
                         <p className={styles.favDescription}>
@@ -135,13 +138,12 @@ export default function IndexPage() {
                             <span>02</span>
                             <span>Music</span>
                         </div>
-                        <h2 className={styles.favTitle}>My Musics</h2>
+                        <h2 className={styles.favTitle}>My Music</h2>
                         
                         <div className={styles.favList}>
                             <span className={styles.favItem}>Attention — Charlie Puth</span>
                             <span className={styles.favItem}>Without Me — Eminem</span>
                             <span className={styles.favItem}>Popular — The Weeknd</span>
-                            <span className={styles.favItem}>Parwah Nahin — Siddart Bassrur, Amaal Malik</span>
                         </div>
 
                         <p className={styles.favDescription}>
@@ -161,7 +163,6 @@ export default function IndexPage() {
                             <span className={styles.favItem}>One Piece</span>
                             <span className={styles.favItem}>Naruto</span>
                             <span className={styles.favItem}>Haikyuu</span>
-                            <span className={styles.favItem}>Blue Lock</span>
                         </div>
 
                         <p className={styles.favDescription}>
@@ -209,7 +210,6 @@ export default function IndexPage() {
                                     <span className={styles.columnItem}>Philosophy</span>
                                     <span className={styles.columnItem}>Mindset</span>
                                     <span className={styles.columnItem}>Business</span>
-                                    <span className={styles.columnItem}>Sports</span>
                                 </div>
                             </div>
                         </div>
@@ -242,7 +242,7 @@ export default function IndexPage() {
                 {/* Right Side Image Space */}
                 <div className={styles.rightContent}>
                     <div className={styles.imagePlaceHolder}>
-                        {/* Placeholder for future anime/film posters */}
+                        <img src="/bean-poster.jpg" alt="Bean Poster" className={styles.posterImage} />
                     </div>
                 </div>
             </div>

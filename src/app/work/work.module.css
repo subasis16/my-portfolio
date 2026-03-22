@@ -1,0 +1,154 @@
+.mainContent {
+  flex: 1;
+  margin-left: 0;
+  min-height: 100vh;
+  padding: 8rem 8vw 4rem 8vw; /* Expanded gap to match site-wide changes */
+  background-color: #111;
+  color: #fff;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+:global(.lightMode) .mainContent {
+  background-color: #fff;
+  color: #111;
+}
+
+.header {
+  margin-bottom: 6rem;
+}
+
+.title {
+  font-size: 7rem;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 600px;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.projectList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #333;
+}
+
+:global(.lightMode) .projectList {
+  border-top: 1px solid #eee;
+}
+
+.projectItem {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  padding: 4rem 0;
+  border-bottom: 1px solid #333;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+  animation: fadeIn 0.8s ease backwards;
+}
+
+.projectItem:nth-child(1) { animation-delay: 0.1s; }
+.projectItem:nth-child(2) { animation-delay: 0.2s; }
+.projectItem:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:global(.lightMode) .projectItem {
+  border-bottom: 1px solid #eee;
+}
+
+.projectItem:hover {
+  opacity: 0.8;
+}
+
+.leftSide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.projectName {
+  font-size: 3.5rem;
+  font-weight: 300;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.projectLang {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #555;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.descriptionSide {
+  display: flex;
+  align-items: center;
+  padding-right: 4rem;
+}
+
+.projectDesc {
+  color: #888;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  font-weight: 300;
+  max-width: 700px;
+}
+
+:global(.lightMode) .projectDesc {
+  color: #555;
+}
+
+.projectLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.projectLink:hover .projectName {
+  opacity: 0.7;
+}
+
+@media (max-width: 1200px) {
+  .title {
+    font-size: 5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .projectItem {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .descriptionSide {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    margin-left: 0;
+    padding: 4rem 2rem;
+  }
+  .title {
+    font-size: 3.5rem;
+  }
+  .projectName {
+    font-size: 2.5rem;
+  }
+}
