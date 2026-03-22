@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { useTheme } from './ThemeContext';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import Navbar from '../components/Navbar';
 
 const TextReveal = ({ text }: { text: string }) => {
   const container = useRef(null);
@@ -18,10 +19,6 @@ const TextReveal = ({ text }: { text: string }) => {
       {words.map((word, i) => {
         const start = i / words.length;
         const end = start + (1 / words.length);
-        const isItalic = (word === "precision" || word === "with" || word === "play") && i <= 3;
-        // In the text "Merging precision with play — ...", precision with play are words 1, 2, 3 (0-indexed)
-        // Let's be more robust:
-        const italicWords = ["precision", "with", "play"];
         const italicRange = [1, 2, 3];
         const shouldBeItalic = italicRange.includes(i);
 
@@ -51,107 +48,31 @@ const Word = ({ children, progress, range, isItalic }: any) => {
 }
 
 export default function Home() {
-  const { theme, toggleTheme } = useTheme();
-  const [activeNav, setActiveNav] = useState('HOME');
-
-  React.useEffect(() => {
-    if (window.location.hash === '#projects') {
-      setActiveNav('WORK');
-    }
-  }, []);
-
+  const { theme } = useTheme();
+  
+  // No need for local activeNav or toggleTheme here as Navbar handles it
   const isLightMode = theme === 'light';
-
-  const navItems = ['HOME', 'WORK', 'INDEX', 'ABOUT', 'CONTACT'];
 
   return (
     <div className={`${styles.container} ${isLightMode ? styles.lightMode : ''}`}>
-      {/* Top Right Toggle */}
-      <div className={styles.toggleWrapper} onClick={toggleTheme}>
-        <div className={styles.toggle}>
-          <div className={`${styles.toggleCircle} ${isLightMode ? styles.active : ''}`}></div>
-        </div>
-      </div>
-
-      <nav className={styles.sidebar}>
-        <div className={styles.topSection}>
-          <ul className={styles.navList}>
-            {navItems.map((item) => (
-              <li 
-                key={item} 
-                className={`${styles.navItem} ${activeNav === item ? styles.activeItem : ''}`}
-                onClick={() => setActiveNav(item)}
-              >
-                <Link href={
-                  item === 'HOME' ? '/' : 
-                  item === 'WORK' ? '/#projects' : 
-                  `/${item.toLowerCase()}`
-                }>
-                  {item}
-                </Link>
-                {activeNav === item && <div className={styles.activeUnderline}></div>}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className={styles.socialIcons}>
-          {/* LinkedIn */}
-          <a href="https://www.linkedin.com/in/subasis-panigrahi-66a6b1352/" target="_blank" rel="noopener noreferrer">
-            <svg
-              className={styles.icon}
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-          </a>
-          {/* Instagram */}
-          <a href="https://www.instagram.com/subasisox/" target="_blank" rel="noopener noreferrer">
-            <svg
-              className={styles.icon}
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </a>
-          {/* GitHub */}
-          <a href="https://github.com/subasis16" target="_blank" rel="noopener noreferrer">
-            <svg
-              className={styles.icon}
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-            </svg>
-          </a>
-        </div>
-      </nav>
+      <Navbar activeNav="HOME" />
 
       <main className={styles.mainContent}>
-        <div className={styles.heroContainer}>
+        <motion.div 
+          className={styles.heroContainer}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+        >
           <div className={styles.heroSection}>
-            <h1 className={styles.name}>SUBASIS</h1>
+            <motion.h1 
+              className={styles.name}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
+            >
+              SUBASIS
+            </motion.h1>
             <p className={styles.title}>developer / builder / student</p>
 
             <div className={styles.divider}></div>
@@ -161,12 +82,20 @@ export default function Home() {
               developer tools and internet experiments.
             </p>
 
-            <div className={styles.mottoBanner}>
+            <motion.div 
+              className={styles.mottoBanner}
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 400, damping: 10 }}
+            >
               SIMPLICITY. SPEED. INTENT.
-            </div>
+            </motion.div>
 
             <div className={styles.scrollSection}>
-              <div className={styles.scrollLine}></div>
+              <motion.div 
+                className={styles.scrollLine}
+                animate={{ scaleX: [0, 1, 0], opacity: [0, 1, 0] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              ></motion.div>
               <span className={styles.scrollText}>SCROLL</span>
             </div>
 
@@ -175,20 +104,36 @@ export default function Home() {
             </a>
           </div>
 
-          <div className={styles.heroImageWrapper}>
+          <motion.div 
+            className={styles.heroImageWrapper}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.9 }}
+          >
             <img src="/hero-art.jpg" alt="Hero Art" className={styles.heroImage} />
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         <section className={styles.quoteSection}>
            <TextReveal text="Merging precision with play — disciplined structure electrified with bold creative vision." />
         </section>
 
-        <div id="projects" className={styles.projectsSection}>
+        <motion.div 
+          id="projects" 
+          className={styles.projectsSection}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
           <span className={styles.selectedWorkLabel}>SELECTED WORK</span>
           <h2 className={styles.projectsTitle}>Projects</h2>
           
-          <div className={styles.projectShowcase}>
+          <motion.div 
+            className={styles.projectShowcase}
+            whileHover={{ y: -10 }}
+            transition={{ duration: 0.3 }}
+          >
             <div className={styles.projectInfo}>
               <div className={styles.projectMeta}>
                 <span className={styles.projectNumber}>01</span>
@@ -206,13 +151,13 @@ export default function Home() {
             <div className={styles.projectImageWrapper}>
               <img src="/codefetch-art.jpg" alt="Codefetch Art" className={styles.projectImage} />
             </div>
-          </div>
+          </motion.div>
           
           <Link href="/work" className={styles.seeAllProjects}>
             <span className={styles.seeAllText}>SEE ALL PROJECTS</span>
             <span className={styles.arrowIcon}>&rarr;</span>
           </Link>
-        </div>
+        </motion.div>
       </main>
     </div>
   );

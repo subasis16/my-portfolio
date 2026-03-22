@@ -130,8 +130,11 @@
 }
 
 @media (max-width: 768px) {
+  .mainContent {
+    padding-top: 7rem; /* Added extra padding for the fixed top nav */
+  }
   .mainTitle {
-    font-size: 4rem;
+    font-size: 3.5rem;
     letter-spacing: -1px;
   }
   .contactDetails {

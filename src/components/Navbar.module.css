@@ -1,0 +1,214 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background-color: rgba(17, 17, 17, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.5s ease;
+}
+
+.navbar.lightMode {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.navContainer {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 8vw;
+  display: flex;
+  justify-content: flex-end; /* Align desktop nav links to right */
+  align-items: center;
+}
+
+.desktopLinks {
+  display: flex;
+  list-style: none;
+  gap: 2.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.navItem {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #777;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.navItem a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.activeItem {
+  color: #e0e0e0;
+}
+
+.lightMode .activeItem {
+  color: #111;
+}
+
+.activeUnderline {
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  height: 1px;
+  background-color: #555;
+  width: 100%;
+}
+
+.lightMode .activeUnderline {
+  background-color: #aaa;
+}
+
+/* Desktop theme toggle (top right corner like original) */
+.desktopToggle {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 2000;
+  cursor: pointer;
+}
+
+.mobileThemeToggle {
+  display: none;
+}
+
+/* Toggle Styling from page.module.css */
+.toggle {
+  width: 44px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  position: relative;
+  transition: border-color 0.3s ease;
+  background-color: transparent;
+}
+
+.lightMode .toggle {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.toggleCircle {
+  width: 16px;
+  height: 16px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  transform: translateY(-50%);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.lightMode .toggleCircle {
+  background-color: #111111;
+}
+
+.toggleCircle.active {
+  transform: translate(20px, -50%);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+.bar {
+  width: 25px;
+  height: 2px;
+  background-color: #ffffff;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.lightMode .bar {
+  background-color: #111111;
+}
+
+/* Mobile Fly-out Menu */
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 70vw;
+  height: 100vh;
+  background-color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+}
+
+.lightMode .mobileMenu {
+  background-color: #f7f7f7;
+}
+
+.mobileNavList {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.mobileNavList li a {
+  text-decoration: none;
+  color: #666;
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.mobileNavList li a.activeMobileItem {
+  color: #fff;
+}
+
+.lightMode .mobileNavList li a.activeMobileItem {
+  color: #111;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navContainer {
+    justify-content: space-between; /* Hamburger left, toggle right */
+    padding: 0 5vw;
+  }
+  
+  .desktopLinks, .desktopToggle {
+    display: none;
+  }
+  
+  .hamburger {
+    display: flex;
+  }
+  
+  .mobileThemeToggle {
+    display: block;
+    cursor: pointer;
+  }
+  
+  .bar.open:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .bar.open:nth-child(2) {
+    opacity: 0;
+  }
+  .bar.open:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}

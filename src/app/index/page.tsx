@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import styles from './index.module.css';
 import pageStyles from '../page.module.css';
+import { motion } from 'framer-motion';
+import Navbar from '../../components/Navbar';
 
 import { useTheme } from '../ThemeContext';
 
@@ -16,105 +18,49 @@ export default function IndexPage() {
 
   return (
     <div className={`${pageStyles.container} ${styles.container} ${isLightMode ? pageStyles.lightMode : ''} ${isLightMode ? styles.lightMode : ''}`}>
-      {/* Top Right Toggle */}
-      <div className={pageStyles.toggleWrapper} onClick={toggleTheme}>
-        <div className={pageStyles.toggle}>
-          <div className={`${pageStyles.toggleCircle} ${isLightMode ? pageStyles.active : ''}`}></div>
-        </div>
-      </div>
-
-      <nav className={pageStyles.sidebar}>
-        <div className={pageStyles.topSection}>
-          <ul className={pageStyles.navList}>
-            {navItems.map((item) => (
-              <li 
-                key={item} 
-                className={`${pageStyles.navItem} ${activeNav === item ? pageStyles.activeItem : ''}`}
-              >
-                <Link href={
-                  item === 'HOME' ? '/' : 
-                  item === 'WORK' ? '/#projects' : 
-                  `/${item.toLowerCase()}`
-                }>
-                  {item}
-                </Link>
-                {activeNav === item && <div className={pageStyles.activeUnderline}></div>}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className={pageStyles.socialIcons}>
-          {/* LinkedIn */}
-          <a href="https://www.linkedin.com/in/subasis-panigrahi-66a6b1352/" target="_blank" rel="noopener noreferrer">
-            <svg
-              className={pageStyles.icon}
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-          </a>
-          {/* Instagram */}
-          <a href="https://www.instagram.com/subasisox/" target="_blank" rel="noopener noreferrer">
-            <svg
-              className={pageStyles.icon}
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </a>
-          {/* GitHub */}
-          <a href="https://github.com/subasis16" target="_blank" rel="noopener noreferrer">
-            <svg
-              className={pageStyles.icon}
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-            </svg>
-          </a>
-        </div>
-      </nav>
+      <Navbar activeNav="INDEX" />
 
       <main className={styles.mainContent}>
         <div className={styles.contentWrapper}>
             <div className={styles.passionsGrid}>
                 {/* Left Side Content */}
                 <div className={styles.leftContent}>
-                    <h1 className={styles.mainTitle}>PASSIONS</h1>
-                    <div className={styles.divider}></div>
+                    <motion.h1 
+                      className={styles.mainTitle}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.8 }}
+                    >
+                      PASSIONS
+                    </motion.h1>
+                    <motion.div 
+                      className={styles.divider}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 0.8, delay: 0.3 }}
+                    ></motion.div>
                     
-                    <div className={styles.descriptionWrapper}>
+                    <motion.div 
+                      className={styles.descriptionWrapper}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.8, delay: 0.5 }}
+                    >
                         <p className={styles.passionsDescription}>
                             Beyond building digital products, I draw inspiration from sports, music, and storytelling through anime. 
                         </p>
                         <p className={styles.passionsDescription}>
                             These influences shape how I think about discipline, creativity, and the internet.
                         </p>
-                    </div>
+                    </motion.div>
 
-                    <div className={styles.favoritesSection}>
+                    <motion.div 
+                      className={styles.favoritesSection}
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-100px" }}
+                      transition={{ duration: 0.8 }}
+                    >
                         <div className={styles.smallLabel}>
                             <span>01</span>
                             <span>Sports</span>
@@ -131,9 +77,15 @@ export default function IndexPage() {
                             Sports that challenge the limits of teamwork, strategy, and individual 
                             discipline, mirroring the same drive I bring to my engineering projects.
                         </p>
-                    </div>
+                    </motion.div>
 
-                    <div className={styles.favoritesSection}>
+                    <motion.div 
+                      className={styles.favoritesSection}
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-100px" }}
+                      transition={{ duration: 0.8 }}
+                    >
                         <div className={styles.smallLabel}>
                             <span>02</span>
                             <span>Music</span>
@@ -143,16 +95,23 @@ export default function IndexPage() {
                         <div className={styles.favList}>
                             <span className={styles.favItem}>Attention — Charlie Puth</span>
                             <span className={styles.favItem}>Without Me — Eminem</span>
-                            <span className={styles.favItem}>Popular — The Weeknd</span>
+                            <span className={styles.favItem}>Animals — Maroon 5</span>
+
                         </div>
 
                         <p className={styles.favDescription}>
                             A collection of tracks that keep me in the rhythm, blending energy 
                             and melody to fuel my late-night building sessions.
                         </p>
-                    </div>
+                    </motion.div>
 
-                    <div className={styles.favoritesSection}>
+                    <motion.div 
+                      className={styles.favoritesSection}
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-100px" }}
+                      transition={{ duration: 0.8 }}
+                    >
                         <div className={styles.smallLabel}>
                             <span>03</span>
                             <span>Anime</span>
@@ -169,9 +128,15 @@ export default function IndexPage() {
                             Narratives that redefine ambition and the power of chasing your dreams, 
                             influencing how I approach challenges and long-term goals.
                         </p>
-                    </div>
+                    </motion.div>
 
-                    <div className={styles.favoritesSection}>
+                    <motion.div 
+                      className={styles.favoritesSection}
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-100px" }}
+                      transition={{ duration: 0.8 }}
+                    >
                         <div className={styles.smallLabel}>
                             <span>04</span>
                             <span>Gym</span>
@@ -187,9 +152,15 @@ export default function IndexPage() {
                             <h4 className={styles.subSectionLabel}>Favorite Exercise</h4>
                             <span className={styles.favItem}>Bicep Curl</span>
                         </div>
-                    </div>
+                    </motion.div>
 
-                    <div className={styles.favoritesSection}>
+                    <motion.div 
+                      className={styles.favoritesSection}
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-100px" }}
+                      transition={{ duration: 0.8 }}
+                    >
                         <div className={styles.smallLabel}>
                             <span>05</span>
                             <span>Ideas & Influence</span>
@@ -218,9 +189,15 @@ export default function IndexPage() {
                             Ideas and perspectives that shape how I think about building 
                             products and navigating the internet.
                         </p>
-                    </div>
+                    </motion.div>
 
-                    <div className={styles.favoritesSection}>
+                    <motion.div 
+                      className={styles.favoritesSection}
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-100px" }}
+                      transition={{ duration: 0.8 }}
+                    >
                         <div className={styles.smallLabel}>
                             <span>06</span>
                             <span>What I'm Figuring Out</span>
@@ -236,15 +213,20 @@ export default function IndexPage() {
                                 exploring ideas through code.
                             </p>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
 
                 {/* Right Side Image Space */}
-                <div className={styles.rightContent}>
+                <motion.div 
+                  className={styles.rightContent}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 1, delay: 0.6 }}
+                >
                     <div className={styles.imagePlaceHolder}>
                         <img src="/bean-poster.jpg" alt="Bean Poster" className={styles.posterImage} />
                     </div>
-                </div>
+                </motion.div>
             </div>
         </div>
       </main>

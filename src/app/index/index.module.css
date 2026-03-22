@@ -46,7 +46,7 @@
 
 .mainTitle {
   font-family: "Times New Roman", Times, serif;
-  font-size: 8rem;
+  font-size: 7rem; /* Reduced from 8rem */
   font-weight: 400;
   line-height: 1; /* More standard line height */
   letter-spacing: -2px;
@@ -63,14 +63,14 @@
 .divider {
   width: 100%;
   height: 1px;
-  background-color: #222; /* Darker/thinner line in dark mode */
-  margin-top: -1rem; /* Closes the gap more like the image */
+  background-color: #333; /* Slightly brighter for better visibility in dark mode */
+  margin-top: 1.5rem; /* Increased space below the title */
   margin-bottom: 5rem;
 }
 
 .lightMode .divider,
 :global(.lightMode) .divider {
-  background-color: #e0e0e0;
+  background-color: #cccccc; /* Slightly darker for better visibility in light mode */
 }
 
 .descriptionWrapper {
@@ -237,7 +237,7 @@
     gap: 4rem;
   }
   .mainTitle {
-    font-size: 7rem;
+    font-size: 6rem;
   }
 }
 
@@ -254,9 +254,19 @@
 @media (max-width: 768px) {
   .mainContent {
     margin-left: 0;
-    padding: 4rem 2rem;
+    padding: 6rem 1.5rem 2rem 1.5rem;
+    text-align: center;
   }
   .mainTitle {
-    font-size: 4rem;
+    font-size: 3.5rem;
+    letter-spacing: -1px;
+  }
+  
+  .divider {
+    margin: 1.5rem auto; /* Center divider on mobile */
+  }
+
+  .descriptionWrapper {
+    text-align: center;
   }
 }

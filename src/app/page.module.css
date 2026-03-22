@@ -109,43 +109,7 @@
   background-color: #333;
 }
 
-.sidebar {
-  width: 100%;
-  padding: 1rem 8vw; /* Top/bottom, left/right expanded gap */
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  position: fixed;
-  left: 0;
-  top: 0;
-  height: 80px;
-  z-index: 100;
-  background-color: rgba(17, 17, 17, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: none;
-  transition: background-color 0.5s ease;
-}
 
-.topSection {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  width: 100%;
-}
-
-.navList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: row;
-  gap: 2.5rem;
-  align-items: center;
-  width: 100%;
-  justify-content: flex-end;
-  padding-right: 2rem; /* Adjusted since the main padding handles the outside space */
-}
 
 
 
@@ -190,22 +154,6 @@
   padding-bottom: 0.5rem;
   border-bottom: 1px solid #555;
   width: 100%;
-}
-
-.socialIcons {
-  display: none;
-}
-
-.icon {
-  width: 20px;
-  height: 20px;
-  cursor: pointer;
-  stroke: currentColor;
-  transition: color 0.3s ease;
-}
-
-.icon:hover {
-  color: #ffffff;
 }
 
 .mainContent {
@@ -577,66 +525,111 @@
 }
 
 @media (max-width: 768px) {
-  .sidebar {
-    position: relative;
-    height: auto;
-    width: 100%;
-    padding: 2rem;
-  }
-  .seeAllProjects {
-    font-size: 2rem;
-  }
-}
-
-
-@media (max-width: 768px) {
   .container {
     flex-direction: column;
   }
+
   .sidebar {
+    position: fixed; /* Keep it sticky on mobile too */
+    height: auto;
     width: 100%;
-    padding: 2rem;
-    flex-direction: column;
-    gap: 3rem;
+    padding: 1rem;
+    flex-direction: row; /* Keep it horizontal */
+    justify-content: center; /* Center the nav on small screens */
+    gap: 1.5rem;
+    background-color: rgba(17, 17, 17, 0.98);
   }
-  .socialIcons {
-    flex-direction: row;
+
+  .navList {
+    gap: 1rem; /* Tighter gap for mobile */
+    justify-content: center;
+    padding-right: 0;
   }
+
+  .navItem {
+    font-size: 0.65rem;
+  }
+
   .mainContent {
-    padding: 2rem;
-    justify-content: flex-start;
+    padding: 6rem 1.5rem 2rem 1.5rem; /* More space for fixed header */
     margin-left: 0;
+    width: 100%;
   }
+
   .name {
-    font-size: 4rem;
+    font-size: 3.5rem;
   }
+
   .heroContainer {
     flex-direction: column;
-    gap: 3rem;
+    gap: 2rem;
+    text-align: center;
   }
+
+  .heroSection {
+    align-items: center;
+  }
+
   .mottoBanner {
-    font-size: 0.8rem;
-    padding: 1rem 1.5rem;
+    font-size: 0.75rem;
+    padding: 0.8rem 1rem;
     letter-spacing: 4px;
+    align-self: center; /* Centered in mobile */
   }
+
   .heroImageWrapper {
     padding-left: 0;
     justify-content: center;
-  }
-  .heroImage {
-    max-width: 100%;
-  }
-  .projectsTitle {
-    font-size: 3rem;
-  }
-  .projectShowcase {
-    flex-direction: column;
-    gap: 2rem;
-  }
-  .projectName {
-    font-size: 3rem;
-  }
-  .projectImageWrapper {
     width: 100%;
+    overflow: hidden; /* Prevent wide art from breaking layout */
+  }
+
+  .heroImage {
+    max-width: 90%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .projectsTitle {
+    font-size: 2.5rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  .selectedWorkLabel {
+    width: 100%;
+    text-align: center;
+  }
+
+  .projectShowcase {
+    flex-direction: column-reverse; /* Image (bottom in HTML) comes to top */
+    gap: 1.5rem;
+    align-items: center; /* Center children horizontally */
+    text-align: center;
+  }
+
+  .projectImageWrapper {
+    padding-left: 0;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .projectImage {
+    max-width: 95%;
+    margin: 0 auto;
+  }
+
+  .projectName {
+    font-size: 2.5rem;
+  }
+
+  .seeAllProjects {
+    font-size: 1rem;
+    padding-top: 2rem;
+    margin-top: 5rem;
+  }
+
+  .seeAllText, .arrowIcon {
+    font-size: clamp(2rem, 10vw, 3rem); /* Smaller font to fit screen */
   }
 }

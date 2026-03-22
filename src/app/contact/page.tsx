@@ -3,91 +3,68 @@ import React from 'react';
 import Link from 'next/link';
 import styles from './contact.module.css';
 import pageStyles from '../page.module.css';
-
+import { motion } from 'framer-motion';
 import { useTheme } from '../ThemeContext';
+import Navbar from '../../components/Navbar';
 
 export default function ContactPage() {
-  const { theme, toggleTheme } = useTheme();
-  const activeNav = 'CONTACT';
-
+  const { theme } = useTheme();
   const isLightMode = theme === 'light';
 
-  const navItems = ['HOME', 'WORK', 'INDEX', 'ABOUT', 'CONTACT'];
-
   return (
-    <div className={`${pageStyles.container} ${styles.container} ${isLightMode ? pageStyles.lightMode : ''} ${isLightMode ? styles.lightMode : ''}`}>
-      {/* Top Right Toggle */}
-      <div className={pageStyles.toggleWrapper} onClick={toggleTheme}>
-        <div className={pageStyles.toggle}>
-          <div className={`${pageStyles.toggleCircle} ${isLightMode ? pageStyles.active : ''}`}></div>
-        </div>
-      </div>
-
-      <nav className={pageStyles.sidebar}>
-        <div className={pageStyles.topSection}>
-          <ul className={pageStyles.navList}>
-            {navItems.map((item) => (
-              <li 
-                key={item} 
-                className={`${pageStyles.navItem} ${activeNav === item ? pageStyles.activeItem : ''}`}
-              >
-                <Link href={
-                  item === 'HOME' ? '/' : 
-                  item === 'WORK' ? '/#projects' : 
-                  `/${item.toLowerCase()}`
-                }>
-                  {item}
-                </Link>
-                {activeNav === item && <div className={pageStyles.activeUnderline}></div>}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className={pageStyles.socialIcons} style={{ display: 'none' }}></div>
-      </nav>
+    <div className={`${pageStyles.container} ${styles.container} ${isLightMode ? pageStyles.lightMode : ''}`}>
+      <Navbar activeNav="CONTACT" />
 
       <main className={styles.mainContent}>
         <div className={styles.contactGrid}>
-            {/* Left Section: Big Title and Drawing */}
             <div className={styles.leftSection}>
-                <h1 className={styles.mainTitle}>
-                  <span className={styles.line1}>LET&apos;S</span>
-                  <span className={styles.line2}>GET IN</span>
-                  <span className={styles.line3}>TOUCH</span>
-                </h1>
+                <motion.h1 
+                  className={styles.mainTitle}
+                  initial="hidden"
+                  animate="visible"
+                  variants={{
+                    hidden: { opacity: 0 },
+                    visible: {
+                      opacity: 1,
+                      transition: {
+                        staggerChildren: 0.2
+                      }
+                    }
+                  }}
+                >
+                  <motion.span variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }} className={styles.line1}>LET&apos;S</motion.span>
+                  <motion.span variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }} className={styles.line2}>GET IN</motion.span>
+                  <motion.span variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }} className={styles.line3}>TOUCH</motion.span>
+                </motion.h1>
             </div>
 
-            {/* Right Section: Contact Links */}
             <div className={styles.rightSection}>
-                <div className={styles.contactDetails}>
-                  <div className={styles.contactItem}>
-                      <span className={styles.infoLabel}>EMAIL</span>
-                      <a href="mailto:subasis16007@gmail.com" className={styles.infoValue}>
-                          subasis16007@gmail.com
-                      </a>
-                  </div>
-
-                  <div className={styles.contactItem}>
-                      <span className={styles.infoLabel}>GITHUB</span>
-                      <a href="https://github.com/subasis16" target="_blank" rel="noopener noreferrer" className={styles.infoValue}>
-                          github.com/subasis16
-                      </a>
-                  </div>
-
-                  <div className={styles.contactItem}>
-                      <span className={styles.infoLabel}>LINKEDIN</span>
-                      <a href="https://www.linkedin.com/in/subasis-panigrahi-66a6b1352/" target="_blank" rel="noopener noreferrer" className={styles.infoValue}>
-                          linkedin.com/in/subasis-panigrahi-66a6b1352/
-                      </a>
-                  </div>
-
-                  <div className={styles.contactItem}>
-                      <span className={styles.infoLabel}>INSTAGRAM</span>
-                      <a href="https://www.instagram.com/subasisox/" target="_blank" rel="noopener noreferrer" className={styles.infoValue}>
-                          instagram.com/subasisox
-                      </a>
-                  </div>
-                </div>
+                <motion.div 
+                  className={styles.contactDetails}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: 0.4 }}
+                >
+                  {[
+                    { label: "EMAIL", value: "subasis16007@gmail.com", href: "mailto:subasis16007@gmail.com" },
+                    { label: "GITHUB", value: "github.com/subasis16", href: "https://github.com/subasis16" },
+                    { label: "LINKEDIN", value: "linkedin.com/..." , href: "https://www.linkedin.com/in/subasis-panigrahi-66a6b1352/" },
+                    { label: "INSTAGRAM", value: "instagram.com/subasisox", href: "https://www.instagram.com/subasisox/" }
+                  ].map((item, idx) => (
+                    <motion.div 
+                      key={item.label}
+                      className={styles.contactItem}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.5 + idx * 0.1 }}
+                    >
+                        <span className={styles.label}>{item.label}</span>
+                        <a href={item.href} target="_blank" rel="noopener noreferrer" className={styles.value}>{item.value}</a>
+                    </motion.div>
+                  ))}
+                </motion.div>
             </div>
         </div>
       </main>
