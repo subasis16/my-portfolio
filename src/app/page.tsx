@@ -110,7 +110,7 @@ export default function Home() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.9 }}
           >
-            <img src="/hero-art.jpg" alt="Hero Art" className={styles.heroImage} />
+            <img src="/keep going.jpg" alt="Keep Going Art" className={styles.heroImage} />
           </motion.div>
         </motion.div>
 
