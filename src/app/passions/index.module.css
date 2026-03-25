@@ -96,24 +96,21 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 8rem;
+  padding-top: 15rem;
 }
 
 .imagePlaceHolder {
   width: 100%;
   max-width: 350px;
-  background-color: rgba(255, 255, 255, 0.03);
   border-radius: 12px;
-  border: 1px dashed #333;
   overflow: hidden;
   position: sticky;
-  top: 8rem;
+  top: 15rem;
   margin: 0 auto;
 }
 
 .lightMode .imagePlaceHolder {
-  background-color: rgba(0, 0, 0, 0.03);
-  border-color: #eee;
+  background-color: transparent;
 }
 
 .posterImage {

@@ -29,6 +29,18 @@ const Navbar: React.FC<NavbarProps> = ({ activeNav: activeNavProp }) => {
     setActiveNav(activeNavProp);
   }, [activeNavProp]);
 
+  const handleNavClick = (e: React.MouseEvent, item: { name: string, path: string }) => {
+    // If we're on the home page and clicking HOME, scroll to top
+    if (item.name === 'HOME' && window.location.pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // Update active state
+    setActiveNav(item.name);
+    setIsOpen(false);
+  };
+
   return (
     <>
       {/* Desktop Toggle (only visible on large screens) */}
@@ -53,9 +65,11 @@ const Navbar: React.FC<NavbarProps> = ({ activeNav: activeNavProp }) => {
               <li 
                 key={item.name} 
                 className={`${styles.navItem} ${activeNav === item.name ? styles.activeItem : ''}`}
-                onClick={() => setActiveNav(item.name)}
               >
-                <Link href={item.path}>
+                <Link 
+                  href={item.path}
+                  onClick={(e) => handleNavClick(e, item)}
+                >
                   {item.name}
                 </Link>
                 {activeNav === item.name && (
@@ -90,12 +104,13 @@ const Navbar: React.FC<NavbarProps> = ({ activeNav: activeNavProp }) => {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.1 * idx }}
-                    onClick={() => {
-                      setIsOpen(false);
-                      setActiveNav(item.name);
-                    }}
+                    className={activeNav === item.name ? styles.activeMobileItemWrapper : ''}
                   >
-                    <Link href={item.path} className={activeNav === item.name ? styles.activeMobileItem : ''}>
+                    <Link 
+                      href={item.path} 
+                      className={activeNav === item.name ? styles.activeMobileItem : ''}
+                      onClick={(e) => handleNavClick(e, item)}
+                    >
                       {item.name}
                     </Link>
                   </motion.li>

@@ -149,7 +149,7 @@ export default function Home() {
             </div>
 
             <div className={styles.projectImageWrapper}>
-              <img src="/codefetch-art.jpg" alt="Codefetch Art" className={styles.projectImage} />
+              <img src="/do it.jpg" alt="Codefetch Art" className={styles.projectImage} />
             </div>
           </motion.div>
           

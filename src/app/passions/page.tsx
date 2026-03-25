@@ -224,7 +224,7 @@ export default function IndexPage() {
                   transition={{ duration: 1, delay: 0.6 }}
                 >
                     <div className={styles.imagePlaceHolder}>
-                        <img src="/bean-poster.jpg" alt="Bean Poster" className={styles.posterImage} />
+                        <img src="/spidy.jpg" alt="Spiderman Poster" className={styles.posterImage} />
                     </div>
                 </motion.div>
             </div>
