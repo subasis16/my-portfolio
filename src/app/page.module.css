@@ -625,12 +625,14 @@
   }
 
   .seeAllProjects {
-    font-size: 1rem;
     padding-top: 2rem;
     margin-top: 5rem;
+    gap: 1rem; /* Reduced from 3vw */
+    justify-content: center; /* Center on mobile */
   }
 
   .seeAllText, .arrowIcon {
-    font-size: clamp(2rem, 10vw, 3rem); /* Smaller font to fit screen */
+    font-size: clamp(1.2rem, 8vw, 2.2rem); /* Reduced from 2rem-3rem range */
+    letter-spacing: -1px;
   }
 }

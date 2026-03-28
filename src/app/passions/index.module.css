@@ -252,19 +252,44 @@
 @media (max-width: 768px) {
   .mainContent {
     margin-left: 0;
-    padding: 6rem 1.5rem 2rem 1.5rem;
+    padding: 100px 2rem 4rem 2rem; /* Increased top to 100px (80px nav + 20px gap), more side padding */
     text-align: center;
   }
+
+  .passionsGrid {
+    gap: 3rem; /* Slightly more gap between sections */
+  }
+
+  .leftContent {
+    padding: 0; /* Let mainContent handle the top padding */
+  }
+
+  .rightContent {
+    padding-top: 1rem;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .imagePlaceHolder {
+    max-width: 300px; /* Reduced from 350px for better fit */
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Subtle shadow for depth */
+  }
+
   .mainTitle {
     font-size: 3.5rem;
     letter-spacing: -1px;
+    margin-bottom: 0.5rem;
   }
   
   .divider {
-    margin: 1.5rem auto; /* Center divider on mobile */
+    margin: 1.5rem auto 3rem auto; /* Adjusted margins */
   }
 
   .descriptionWrapper {
     text-align: center;
+    margin: 0 auto;
+    padding: 0 1rem; /* Extra padding for text clarity */
   }
 }

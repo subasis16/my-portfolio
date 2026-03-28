@@ -65,7 +65,7 @@ export default function IndexPage() {
                             <span>01</span>
                             <span>Sports</span>
                         </div>
-                        <h2 className={styles.favTitle}>Favorite Sports</h2>
+                        <h2 className={styles.favTitle}>Sports I Play</h2>
                         
                         <div className={styles.favList}>
                             <span className={styles.favItem}>Volleyball</span>
@@ -88,7 +88,7 @@ export default function IndexPage() {
                     >
                         <div className={styles.smallLabel}>
                             <span>02</span>
-                            <span>Music</span>
+                            <span>Music I Return</span>
                         </div>
                         <h2 className={styles.favTitle}>My Music</h2>
                         
@@ -116,7 +116,7 @@ export default function IndexPage() {
                             <span>03</span>
                             <span>Anime</span>
                         </div>
-                        <h2 className={styles.favTitle}>Anime I Watch</h2>
+                        <h2 className={styles.favTitle}>Anime Preferences</h2>
                         
                         <div className={styles.favList}>
                             <span className={styles.favItem}>One Piece</span>
